@@ -179,4 +179,4 @@ namespace Nursia.Samples.Primives
 5. Run the project:
 <img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/aefbb60d-a1ab-4ca5-ac5a-66fe5b66eddf" />
 
-6. You could move around the scene using following controls: [CameraInputController]
+6. You could move around the scene using following controls: [[CameraInputController]]
