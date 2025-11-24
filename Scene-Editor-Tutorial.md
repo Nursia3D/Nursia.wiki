@@ -1,4 +1,5 @@
 While it's possible code all Nursia scenes in C#. The recommended approach is to design it in the Nursia Scene Editor.
+
 It could be installed using following command:
 `dotnet tool install --global nrs-editor`
 
