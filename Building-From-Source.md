@@ -14,11 +14,11 @@
 
 3. Install [https://github.com/rds1983/efscriptgen](https://github.com/rds1983/efscriptgen): `dotnet tool install --global efscriptgen`
 
-4. Make sure that mgfxc(if you want to build MonoGame version) or fxc(FNA) is at your PATH environment variable.
+4. Make sure that `mgfxc`(if you want to build MonoGame version) or `fxc`(FNA) is at your PATH environment variable.
 
 5. Go to folder Nursia/Effects and execute `efscriptgen .`. It will generate batch scripts required to build the effecs.
 
-6. Go to folder "MonoGameOGL"(for MonoGame) or to folder "FNA" and execute compile_all.bat
+6. Go to folder "MonoGameOGL"(for MonoGame) or to folder "FNA" and execute `compile_all.bat`
 
 7. Repeat steps 5-6 at folder "Samples/Nursia.Samples.ThirdPerson/Effects"
 
