@@ -6,4 +6,6 @@
   * [[Changing Model Materials]]
   * [[Subscenes]]
   * [[Terrain]]
+* [[Creating Custom Material]]
+* [[Samples]]
 * [[Building From Source]]
