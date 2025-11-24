@@ -12,6 +12,9 @@ In order to run it, go to the folder that is supposed to contain Nursia scenes a
 
 On the first run, it'll create configuration file `project.nursia`
 
+## Navigation
+The navigation around the scene is done through [[CameraInputController]]
+
 ## Basic Usage
 Following video demonstrates how scene from [[Quick Start Tutorial]] could be drawn in the Scene Editor:
 https://youtu.be/LoegI7KVPMM?si=Jk_13AKRiBLdRFkS
