@@ -5,8 +5,9 @@ The purpose of this tutorial is to introduce Nursia and its base functionality s
 ### Steps
 
 1. Create MonoGame/FNA project.
-2. Download [Assets.zip](https://github.com/user-attachments/files/23122484/Assets.zip). Unzip it into the project folder.
-3. Add following lines into .csproj so assets would be copied into the build output folder:
+2. [Reference Nursia](https://github.com/Nursia3D/Nursia/wiki/Adding-Reference-to-Nursia)
+3. Download [Assets.zip](https://github.com/user-attachments/files/23122484/Assets.zip). Unzip it into the project folder.
+4. Add following lines into .csproj so assets would be copied into the build output folder:
 ```xml
   <ItemGroup>
     <None Update="Assets\**\*.*">
@@ -14,17 +15,16 @@ The purpose of this tutorial is to introduce Nursia and its base functionality s
     </None>
   </ItemGroup>  
 ```
-4. Use following Game class:
+5. Use following Game class:
 ```c#
 using AssetManagementBase;
-using FontStashSharp;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Nursia.Cameras;
-using Nursia.Lights;
-using Nursia.Primitives;
+using Nursia.SceneGraph.Lights;
+using Nursia.Materials;
+using Nursia.SceneGraph.Primitives;
 using Nursia.Rendering;
-using Nursia.Standard;
+using Nursia.SceneGraph;
 using Nursia.Utilities;
 using System;
 using System.IO;
@@ -39,7 +39,7 @@ namespace Nursia.Samples.Primives
 		private Camera _camera;
 		private SceneNode _root;
 		private CameraInputController _controller;
-		private SpriteFontBase _font;
+		private FramesPerSecondCounter _fpsCounter = new FramesPerSecondCounter();
 		private SpriteBatch _spriteBatch;
 
 		public static string ExecutingAssemblyDirectory
@@ -75,10 +75,10 @@ namespace Nursia.Samples.Primives
 			// Required to work with Nursia
 			Nrs.Game = this;
 
-			// Create the perspective camera at position (0, 5, 5) looking at (0, 0, 0)
-			_camera = new PerspectiveCamera
+			// Create the perspective camera at position (0, 25, 25) looking at (0, 0, 0)
+			_camera = new Camera
 			{
-				View = Matrix.CreateLookAt(new Vector3(0, 5, 5), Vector3.Zero, Vector3.Up)
+				View = Matrix.CreateLookAt(new Vector3(0, 25, 25), Vector3.Zero, Vector3.Up)
 			};
 
 			// Create the camera controller that will allow to move and rotate using keyboard and mouse
@@ -91,8 +91,7 @@ namespace Nursia.Samples.Primives
 			var directLight = new DirectLight
 			{
 				Rotation = new Vector3(320, 320, 0),
-				ShadowIntensity = 0.6f,
-				Color = Color.White
+				Color = Color.White,
 			};
 			_root.Children.Add(directLight);
 
@@ -100,13 +99,13 @@ namespace Nursia.Samples.Primives
 			var assetManager = AssetManager.CreateFileAssetManager(Path.Combine(ExecutingAssemblyDirectory, "Assets"));
 
 			// Textured plane
-			var plane = new Primitives.Plane
+			var plane = new SceneGraph.Primitives.Plane
 			{
 				NormalDirection = DigitalRiseModel.Primitives.NormalDirection.UpY,
-				Scale = new Vector3(200, 1, 200),
+				Scale = new Vector3(256, 1, 256),
 				UScale = 50.0f,
 				VScale = 50.0f,
-				Material = new DefaultMaterial
+				Material = new BlinnPhongMaterial
 				{
 					DiffuseColor = Color.White,
 					DiffuseTexture = assetManager.LoadTexture2D(GraphicsDevice, "Textures/checker.dds"),
@@ -117,32 +116,36 @@ namespace Nursia.Samples.Primives
 
 			// Add model
 			var model = assetManager.LoadModelNode("Models/mixamo_base.glb");
+			model.Scale = new Vector3(5, 5, 5);
 			_root.Children.Add(model);
 
 			// Add some more primitives
 			var sphere = new Sphere
 			{
-				Material = new DefaultMaterial
+				Material = new BlinnPhongMaterial
 				{
 					DiffuseColor = Color.Yellow
 				},
-				Translation = new Vector3(0, 3, -3)
+				Translation = new Vector3(0, 15, -10),
+				Scale = new Vector3(5, 5, 5)
 			};
 			_root.Children.Add(sphere);
 
 			var capsule = new Capsule
 			{
-				Material = new DefaultMaterial
+				Material = new BlinnPhongMaterial
 				{
 					DiffuseColor = Color.RoyalBlue
 				},
-				Translation = new Vector3(3, 3, 0)
+				Translation = new Vector3(15, 15, 0),
+				Scale = new Vector3(5, 5, 5)
 			};
 			_root.Children.Add(capsule);
 
-			// Font
-			var fontSystem = assetManager.LoadFontSystem("Fonts/NotoSans-Regular.ttf");
-			_font = fontSystem.GetFont(24);
+			// Shadows settings
+			Nrs.GraphicsSettings.ShadowMapSize = Shadows.ShadowMapSize.Size4096;
+			Nrs.GraphicsSettings.MaxShadowDistance = 200.0f;
+			Nrs.GraphicsSettings.ShadowType = ShadowType.PCF;
 
 			// SpriteBatch
 			_spriteBatch = new SpriteBatch(GraphicsDevice);
@@ -161,22 +164,27 @@ namespace Nursia.Samples.Primives
 
 			GraphicsDevice.Clear(Color.Black);
 
+			// Render the scene
 			_renderer.Render(_root, _camera);
 
 			_spriteBatch.Begin();
 
-			_spriteBatch.DrawString(_font, $"Effect Switches: {_renderer.Statistics.EffectsSwitches}", new Vector2(0, 0), Color.White);
-			_spriteBatch.DrawString(_font, $"Draw Calls: {_renderer.Statistics.DrawCalls}", new Vector2(0, 24), Color.White);
-			_spriteBatch.DrawString(_font, $"Vertices Drawn: {_renderer.Statistics.VerticesDrawn}", new Vector2(0, 48), Color.White);
-			_spriteBatch.DrawString(_font, $"Primitives Drawn: {_renderer.Statistics.PrimitivesDrawn}", new Vector2(0, 72), Color.White);
-			_spriteBatch.DrawString(_font, $"Passes: {_renderer.Statistics.Passes}", new Vector2(0, 96), Color.White);
+			var font = Nrs.DebugFont;
+			_spriteBatch.DrawString(font, $"FPS: {_fpsCounter.FramesPerSecond}", new Vector2(0, 0), Color.White);
+			_spriteBatch.DrawString(font, $"Effect Switches: {_renderer.Statistics.EffectsSwitches}", new Vector2(0, 24), Color.White);
+			_spriteBatch.DrawString(font, $"Draw Calls: {_renderer.Statistics.DrawCalls}", new Vector2(0, 48), Color.White);
+			_spriteBatch.DrawString(font, $"Vertices Drawn: {_renderer.Statistics.VerticesDrawn}", new Vector2(0, 72), Color.White);
+			_spriteBatch.DrawString(font, $"Primitives Drawn: {_renderer.Statistics.PrimitivesDrawn}", new Vector2(0, 96), Color.White);
 
 			_spriteBatch.End();
+
+			_fpsCounter.OnFrameDrawn();
 		}
 	}
 }
+
 ```
 5. Run the project:
-<img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/aefbb60d-a1ab-4ca5-ac5a-66fe5b66eddf" />
+<img width="1202" height="832" alt="image" src="https://github.com/user-attachments/assets/5a4ea701-cb97-4f79-8a8a-f87445b9cd78" />
 
 6. You could move around the scene using following controls: [[CameraInputController]]
