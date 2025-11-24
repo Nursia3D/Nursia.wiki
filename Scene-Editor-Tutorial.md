@@ -16,7 +16,15 @@ On the first run, it'll create configuration file `project.nursia`
 Following video demonstrates how scene from [[Quick Start Tutorial]] could be drawn in the Scene Editor:
 https://youtu.be/LoegI7KVPMM?si=Jk_13AKRiBLdRFkS
 
-## Loading
+## Scene Format
+Scenes at stored in JSON format.
+
+I.e. this is scene created in the above video: https://github.com/Nursia3D/Nursia/blob/main/Samples/Nursia.Samples.Tutorial/Assets/Scenes/main.scene
+
+It could be edited in a text editor. Which sometimes necessary to do things that Nursia Scene Editor can't do. Like changing order of the nodes
+
+## Loading Scene
+
 
 
 
