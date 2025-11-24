@@ -16,7 +16,9 @@
 
 4. Make sure that `mgfxc`(if you want to build MonoGame version) or `fxc`(FNA) is at your PATH environment variable.
 
-5. Go to folder Nursia/Effects and execute `efscriptgen .`. It will generate batch scripts required to build the effecs.
+5. Go to folder Nursia/Effects and execute `efscriptgen .` 
+
+   It will generate batch scripts required to build the effecs.
 
 6. Go to folder "MonoGameOGL"(for MonoGame) or to folder "FNA" and execute `compile_all.bat`
 
