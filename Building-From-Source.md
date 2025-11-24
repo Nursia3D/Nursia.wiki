@@ -2,14 +2,15 @@
 
 2. If you want to build FNA version, then you need to clone following repos as well:
 
-Link|Description
-----|-----------
-https://github.com/FNA-XNA/FNA|FNA
-https://github.com/rds1983/XNAssets|Asset management library
-https://github.com/rds1983/DigitalRiseModel|3D model library
-https://github.com/FontStashSharp/FontStashSharp|Text rendering library
-https://github.com/rds1983/Myra|UI library
-All repos must be one folder.
+   Link|Description
+   ----|-----------
+   https://github.com/FNA-XNA/FNA|FNA
+   https://github.com/rds1983/XNAssets|Asset management library
+   https://github.com/rds1983/DigitalRiseModel|3D model library
+   https://github.com/FontStashSharp/FontStashSharp|Text rendering library
+   https://github.com/rds1983/Myra|UI library
+
+   All repos must be in one folder level.
 
 3. Install [https://github.com/rds1983/efscriptgen](https://github.com/rds1983/efscriptgen): `dotnet tool install --global efscriptgen`
 
